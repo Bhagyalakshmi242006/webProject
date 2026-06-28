@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelGo - Single Page Travel Website</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    body{
+      background:#f5f7fb;
+      font-family:Arial, sans-serif;
+    }
+
+    .navbar-brand{
+      font-weight:700;
+      font-size:1.6rem;
+    }
+
+    .hero-section{
+      background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;
+      background-position:center;
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      color:#fff;
+    }
+
+    .hero-box{
+      background:rgba(0,0,0,0.35);
+      padding:40px;
+      border-radius:20px;
+      max-width:650px;
+    }
+
+    .section-page{
+      display:none;
+      padding:60px 0;
+      min-height:100vh;
+    }
+
+    .active-page{
+      display:block;
+    }
+
+    .card-img-top{
+      height:220px;
+      object-fit:cover;
+    }
+
+    .icon-circle{
+      width:60px;
+      height:60px;
+      background:#e8f1ff;
+      color:#0d6efd;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;
+      margin:0 auto 15px;
+    }
+
+    .form-card{
+      border:none;
+      border-radius:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .summary-box{
+      background:#eef5ff;
+      border-left:5px solid #0d6efd;
+      padding:18px;
+      border-radius:12px;
+    }
+
+    .trip-btn.active{
+      background:#0d6efd !important;
+      color:#fff !important;
+      border-color:#0d6efd !important;
+    }
+
+    .badge-box .badge{
+      margin-right:8px;
+      margin-bottom:8px;
+      font-size:0.95rem;
+    }
+
+    .footer{
+      background:#0d6efd;
+      color:white;
+      text-align:center;
+      padding:18px;
+    }
+
+    .hidden{
+      display:none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#" onclick="showPage('home')">
+        <i class="bi bi-airplane-engines-fill me-2"></i>TravelGo
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">Home</a></li>
+
+          <span id="guestMenu" class="d-flex">
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('login')">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('register')">Register</a></li>
+          </span>
+
+          <span id="userMenu" class="d-none">
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('booking')">Booking</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('billing')">Billing</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('confirmation')">Confirmation</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('profile')">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('trips')">My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="showProtectedPage('support')">Support</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="logoutUser()">Logout</a></li>
+          </span>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="section-page active-page">
+    <div class="hero-section">
+      <div class="container">
+        <div class="hero-box">
+          <h1 class="display-4 fw-bold">Explore The World With TravelGo</h1>
+          <p class="lead mt-3">Book flights, trains, buses and cabs in one beautiful travel website.</p>
+          <div class="mt-4">
+            <button class="btn btn-warning btn-lg me-2" onclick="showPage('login')">Login</button>
+            <button class="btn btn-light btn-lg" onclick="showPage('register')">Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h2 class="text-center text-primary fw-bold mb-4">Why Choose TravelGo</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-4">
+            <div class="icon-circle"><i class="bi bi-person-check-fill"></i></div>
+            <h5>Easy Login & Register</h5>
+            <p>Create your account first and unlock travel booking options.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-4">
+            <div class="icon-circle"><i class="bi bi-ticket-detailed-fill"></i></div>
+            <h5>Quick Booking</h5>
+            <p>Choose your travel mode, trip type, date, route and number of travellers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-4">
+            <div class="icon-circle"><i class="bi bi-shield-lock-fill"></i></div>
+            <h5>Secure Billing</h5>
+            <p>Complete billing, confirmation and trip history in one website.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container pb-5">
+      <h2 class="text-center text-primary fw-bold mb-4">Popular Destinations</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Paris">
+            <div class="card-body">
+              <h5 class="card-title">Paris</h5>
+              <p class="card-text">Romantic city with beautiful streets and landmarks.</p>
+              <button class="btn btn-primary" onclick="goLoginFirst()">Login to Book</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100">
+            <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Maldives">
+            <div class="card-body">
+              <h5 class="card-title">Maldives</h5>
+              <p class="card-text">Luxury island escape with crystal-clear blue water.</p>
+              <button class="btn btn-primary" onclick="goLoginFirst()">Login to Book</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100">
+            <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Dubai">
+            <div class="card-body">
+              <h5 class="card-title">Dubai</h5>
+              <p class="card-text">Modern skyline, shopping and desert adventures.</p>
+              <button class="btn btn-primary" onclick="goLoginFirst()">Login to Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="section-page">
+    <div class="container">
+      <div class="card form-card mx-auto" style="max-width:600px;">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-center text-primary fw-bold mb-4">Login</h2>
+          <form onsubmit="loginUser(event)">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control form-control-lg" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control form-control-lg" id="loginPassword" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg">Login</button>
+          </form>
+          <p class="text-center mt-3">Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register" class="section-page">
+    <div class="container">
+      <div class="card form-card mx-auto" style="max-width:700px;">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-center text-primary fw-bold mb-4">Create Account</h2>
+          <form onsubmit="registerUser(event)">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control form-control-lg" id="regName" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-control form-control-lg" id="regPhone" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control form-control-lg" id="regEmail" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control form-control-lg" id="regPassword" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg">Register</button>
+          </form>
+          <p class="text-center mt-3">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-primary fw-bold mb-4">Travel Booking Form</h2>
+
+          <form onsubmit="bookTrip(event)">
+            <input type="hidden" id="tripType" value="One Way">
+
+            <div class="mb-4">
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-primary trip-btn active" onclick="setTripType('One Way', this)">One Way</button>
+                <button type="button" class="btn btn-outline-primary trip-btn" onclick="setTripType('Round Trip', this)">Round Trip</button>
+                <button type="button" class="btn btn-outline-primary trip-btn" onclick="setTripType('Multi City', this)">Multi City</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Travel Mode</label>
+                <select class="form-select" id="travelMode" onchange="updateTravelOptions()" required>
+                  <option value="">Select Mode</option>
+                  <option value="Flight">Flight</option>
+                  <option value="Train">Train</option>
+                  <option value="Bus">Bus</option>
+                  <option value="Cab">Cab</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Class / Type</label>
+                <select class="form-select" id="travelClass" required>
+                  <option value="">Select Class</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">From</label>
+                <input type="text" class="form-control" id="fromCity" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">To</label>
+                <input type="text" class="form-control" id="toCity" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Departure Date</label>
+                <input type="date" class="form-control" id="departureDate" required>
+              </div>
+              <div class="col-md-6 mb-3" id="returnDateBox" style="display:none;">
+                <label class="form-label">Return Date</label>
+                <input type="date" class="form-control" id="returnDate">
+              </div>
+            </div>
+
+            <div class="row" id="multiCityBox" style="display:none;">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Second Stop</label>
+                <input type="text" class="form-control" id="secondStop">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Second Travel Date</label>
+                <input type="date" class="form-control" id="secondDate">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Travellers</label>
+                <input type="number" class="form-control" id="travellers" min="1" value="1" onchange="updateAmount()" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Total Amount</label>
+                <input type="text" class="form-control" id="amount" readonly>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Passenger Name</label>
+                <input type="text" class="form-control" id="passengerName" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Passenger Phone</label>
+                <input type="text" class="form-control" id="passengerPhone" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Extra Options</label>
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <input class="form-check-input addon me-2" type="checkbox" value="500" onchange="updateAmount()">Travel Insurance (+₹500)
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input class="form-check-input addon me-2" type="checkbox" value="300" onchange="updateAmount()">Meal Preference (+₹300)
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input class="form-check-input addon me-2" type="checkbox" value="700" onchange="updateAmount()">Preferred Seat (+₹700)
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input class="form-check-input addon me-2" type="checkbox" value="1000" onchange="updateAmount()">Pickup / Drop (+₹1000)
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Special Request</label>
+              <textarea class="form-control" rows="4" id="request"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Proceed to Billing</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Billing -->
+  <section id="billing" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-primary fw-bold mb-4">Billing & Payment</h2>
+
+          <div class="summary-box mb-4">
+            <p><strong>Travel Mode:</strong> <span id="billPackage">-</span></p>
+            <p><strong>Travellers:</strong> <span id="billPersons">-</span></p>
+            <p><strong>Route:</strong> <span id="billRoute">-</span></p>
+            <p><strong>Total:</strong> <span id="billAmount">₹0</span></p>
+          </div>
+
+          <form onsubmit="payNow(event)">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Billing Address</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">City</label>
+                <input type="text" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Card Holder Name</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Month</label>
+                <select class="form-select" required>
+                  <option value="">Month</option>
+                  <option>01</option><option>02</option><option>03</option><option>04</option>
+                  <option>05</option><option>06</option><option>07</option><option>08</option>
+                  <option>09</option><option>10</option><option>11</option><option>12</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Year</label>
+                <select class="form-select" required>
+                  <option value="">Year</option>
+                  <option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">CVV</label>
+                <input type="password" class="form-control" maxlength="3" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg">Confirm Payment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation -->
+  <section id="confirmation" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-5 text-center">
+          <i class="bi bi-check-circle-fill text-success" style="font-size:4rem;"></i>
+          <h2 class="text-primary fw-bold mt-3">Booking Confirmed</h2>
+          <p class="mb-4">Your trip has been booked successfully.</p>
+
+          <div class="badge-box">
+            <span class="badge bg-primary" id="confMode">-</span>
+            <span class="badge bg-secondary" id="confTrip">-</span>
+            <span class="badge bg-success" id="confFare">-</span>
+          </div>
+
+          <div class="mt-4">
+            <button class="btn btn-primary me-2" onclick="showProtectedPage('trips')">My Trips</button>
+            <button class="btn btn-outline-primary" onclick="showPage('home')">Go Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-5">
+          <h2 class="text-primary fw-bold mb-4">My Profile</h2>
+          <p><strong>Name:</strong> <span id="profileName">-</span></p>
+          <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+          <p><strong>Phone:</strong> <span id="profilePhone">-</span></p>
+
+          <div class="mt-4">
+            <button class="btn btn-primary me-2" onclick="showProtectedPage('booking')">Book Trip</button>
+            <button class="btn btn-outline-primary" onclick="showProtectedPage('trips')">My Trips</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trips -->
+  <section id="trips" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-5">
+          <h2 class="text-primary fw-bold mb-4">My Trips</h2>
+          <p id="tripHistory">No trips booked yet.</p>
+          <button class="btn btn-primary mt-3" onclick="showProtectedPage('booking')">New Booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section id="support" class="section-page">
+    <div class="container">
+      <div class="card form-card">
+        <div class="card-body p-5">
+          <h2 class="text-primary fw-bold mb-4">Customer Support</h2>
+          <p><strong>Email:</strong> support@travelgo.com</p>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+
+          <form class="mt-4" onsubmit="sendSupport(event)">
+            <div class="mb-3">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    © 2026 TravelGo | Single Page Bootstrap Travel Website
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.section-page').forEach(section => {
+        section.classList.remove('active-page');
+      });
+      document.getElementById(pageId).classList.add('active-page');
+      window.scrollTo(0, 0);
+
+      if (pageId === 'billing') loadBillingData();
+      if (pageId === 'confirmation') loadConfirmationData();
+      if (pageId === 'profile') loadProfileData();
+      if (pageId === 'trips') loadTripsData();
+    }
+
+    function showProtectedPage(pageId) {
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      if (!isLoggedIn) {
+        alert("Please login or register first.");
+        showPage('login');
+        return;
+      }
+      showPage(pageId);
+    }
+
+    function updateMenu() {
+      const guestMenu = document.getElementById("guestMenu");
+      const userMenu = document.getElementById("userMenu");
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+      if (isLoggedIn) {
+        guestMenu.classList.add("d-none");
+        userMenu.classList.remove("d-none");
+        userMenu.classList.add("d-flex");
+      } else {
+        guestMenu.classList.remove("d-none");
+        guestMenu.classList.add("d-flex");
+        userMenu.classList.add("d-none");
+        userMenu.classList.remove("d-flex");
+      }
+    }
+
+    function goLoginFirst() {
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      if (isLoggedIn) {
+        showPage('booking');
+      } else {
+        alert("Please login first to book.");
+        showPage('login');
+      }
+    }
+
+    function registerUser(event) {
+      event.preventDefault();
+      const name = document.getElementById("regName").value;
+      const email = document.getElementById("regEmail").value;
+      const phone = document.getElementById("regPhone").value;
+
+      localStorage.setItem("profileName", name);
+      localStorage.setItem("profileEmail", email);
+      localStorage.setItem("profilePhone", phone);
+      localStorage.setItem("isLoggedIn", "true");
+
+      alert("Registration successful!");
+      updateMenu();
+      showPage('booking');
+    }
+
+    function loginUser(event) {
+      event.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      localStorage.setItem("profileEmail", email);
+      localStorage.setItem("isLoggedIn", "true");
+
+      alert("Login successful!");
+      updateMenu();
+      showPage('booking');
+    }
+
+    function logoutUser() {
+      localStorage.setItem("isLoggedIn", "false");
+      alert("Logged out successfully.");
+      updateMenu();
+      showPage('home');
+    }
+
+    function setTripType(type, btn) {
+      document.getElementById("tripType").value = type;
+
+      document.querySelectorAll(".trip-btn").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      btn.classList.add("active");
+
+      document.getElementById("returnDateBox").style.display = type === "Round Trip" ? "block" : "none";
+      document.getElementById("multiCityBox").style.display = type === "Multi City" ? "flex" : "none";
+
+      updateAmount();
+    }
+
+    function updateTravelOptions() {
+      const mode = document.getElementById("travelMode").value;
+      const travelClass = document.getElementById("travelClass");
+      let options = '<option value="">Select Class</option>';
+
+      if (mode === "Flight") options += '<option>Economy</option><option>Business</option><option>First Class</option>';
+      if (mode === "Train") options += '<option>Sleeper</option><option>3A</option><option>2A</option><option>1A</option>';
+      if (mode === "Bus") options += '<option>Seater</option><option>Sleeper</option><option>AC Sleeper</option><option>Volvo</option>';
+      if (mode === "Cab") options += '<option>Mini</option><option>Sedan</option><option>SUV</option><option>Premium</option>';
+
+      travelClass.innerHTML = options;
+      updateAmount();
+    }
+
+    function updateAmount() {
+      const mode = document.getElementById("travelMode")?.value;
+      const travellers = parseInt(document.getElementById("travellers")?.value) || 1;
+      const tripType = document.getElementById("tripType")?.value || "One Way";
+      let baseFare = 0;
+
+      if (mode === "Flight") baseFare = 4500;
+      if (mode === "Train") baseFare = 1200;
+      if (mode === "Bus") baseFare = 900;
+      if (mode === "Cab") baseFare = 2500;
+
+      let total = baseFare * travellers;
+
+      if (tripType === "Round Trip") total *= 2;
+      if (tripType === "Multi City") total += 2000;
+
+      document.querySelectorAll(".addon:checked").forEach(item => {
+        total += parseInt(item.value);
+      });
+
+      document.getElementById("amount").value = "₹" + total;
+    }
+
+    function bookTrip(event) {
+      event.preventDefault();
+
+      const mode = document.getElementById("travelMode").value;
+      const fromCity = document.getElementById("fromCity").value;
+      const toCity = document.getElementById("toCity").value;
+      const travellers = document.getElementById("travellers").value;
+      const tripType = document.getElementById("tripType").value;
+      const amount = document.getElementById("amount").value;
+
+      localStorage.setItem("billPackage", mode);
+      localStorage.setItem("billPersons", travellers);
+      localStorage.setItem("billRoute", fromCity + " to " + toCity);
+      localStorage.setItem("billAmount", amount);
+
+      localStorage.setItem("confMode", "Mode: " + mode);
+      localStorage.setItem("confTrip", "Trip: " + tripType);
+      localStorage.setItem("confFare", "Fare: " + amount);
+
+      localStorage.setItem(
+        "tripHistory",
+        "Latest Trip: " + mode + " | " + tripType + " | " + fromCity + " to " + toCity + " | Travellers: " + travellers + " | Fare: " + amount
+      );
+
+      alert("Booking details saved!");
+      showPage('billing');
+    }
+
+    function loadBillingData() {
+      document.getElementById("billPackage").innerText = localStorage.getItem("billPackage") || "-";
+      document.getElementById("billPersons").innerText = localStorage.getItem("billPersons") || "-";
+      document.getElementById("billRoute").innerText = localStorage.getItem("billRoute") || "-";
+      document.getElementById("billAmount").innerText = localStorage.getItem("billAmount") || "₹0";
+    }
+
+    function payNow(event) {
+      event.preventDefault();
+      alert("Payment successful!");
+      showPage('confirmation');
+    }
+
+    function loadConfirmationData() {
+      document.getElementById("confMode").innerText = localStorage.getItem("confMode") || "-";
+      document.getElementById("confTrip").innerText = localStorage.getItem("confTrip") || "-";
+      document.getElementById("confFare").innerText = localStorage.getItem("confFare") || "-";
+    }
+
+    function loadProfileData() {
+      document.getElementById("profileName").innerText = localStorage.getItem("profileName") || "Guest User";
+      document.getElementById("profileEmail").innerText = localStorage.getItem("profileEmail") || "Not logged in";
+      document.getElementById("profilePhone").innerText = localStorage.getItem("profilePhone") || "-";
+    }
+
+    function loadTripsData() {
+      document.getElementById("tripHistory").innerText = localStorage.getItem("tripHistory") || "No trips booked yet.";
+    }
+
+    function sendSupport(event) {
+      event.preventDefault();
+      alert("Message sent successfully!");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      updateMenu();
+      updateAmount();
+    });
+  </script>
+</body>
+</html>
